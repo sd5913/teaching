@@ -9,7 +9,7 @@ from deckgen import Figure, Slide, T, INK, MUTED, WHITE, attach_reports
 from deckgen.layouts import agenda, code_panel, content, statement, title
 
 EYE = 'SD5913 / THURSDAY 3 DECEMBER 2026'
-COMPANION_PIN = '69bea87dda3c23d711c3242b6e2d5023d86c0376'
+COMPANION_PIN = 'a8a32111d08bcc934d5ce2d95f8a985894f4a277'
 COURSE = f'https://github.com/sd5913/pfad/blob/{COMPANION_PIN}'
 PRACTICAL = f'{COURSE}/week13/README.md'
 GUIDE = f'{COURSE}/week13/SHOWCASE.md'
@@ -42,34 +42,39 @@ S.append(title(EYE, 'The final class',
     'takes place in V1102 and V1121. This is the final support day, not a new '
     'technical practical.'))
 S.append(agenda(EYE, [
-    'Canvas quiz opens at 10:30 / 30 minutes',
-    'Subject AMA after the quiz',
+    'Canvas quiz / opens 10:30 / closes 11:05',
+    'Subject AMA at 11:05',
     'Your project in the class showcase',
     'Final remarks',
     'Afternoon project support / V1102 and V1121',
-], notes='Orient students to the final-day sequence. Protect the quiz timer and '
-    'the following subject AMA. The showcase briefing leads into the afternoon '
+], notes='Orient students to the final-day sequence. Quiz availability opens at '
+    '10:30, with a 30-minute attempt timer and a hard stop at 11:05. The subject '
+    'AMA follows at 11:05. The showcase briefing leads into the afternoon '
     'support session. Keep final remarks separate from procedural instructions.'))
 page('FINAL QUIZ / CANVAS', 'Open the final quiz in Canvas', [
     'Canvas > SD5913 > Quizzes > Final quiz',
     '40 single-answer questions / 40 marks / 30 minutes',
     'Open book. Follow the instructor\'s permitted-assistance rules.',
-    'Check your connection and submit before the timer ends.',
+    'Submit before your timer ends or 11:05, whichever comes first.',
 ], 'Use the actual published course quiz rather than a ClassPoint activity. '
     'The final uses 40 single-answer MCQs worth one point each and a 30-minute '
-    'timer, with open-book instructions. No graded questions, answer keys or '
+    'attempt timer. Availability opens at 10:30 and closes at 11:05, so later '
+    'starts do not extend the hard stop. The quiz is open book. No graded '
+    'questions, answer keys or '
     'new assistance policy belong in this public deck. Help with access before '
     'students begin; Canvas supplies the effective attempt and availability settings.')
-S.append(statement('Final quiz\nOpens at 10:30\n30 minutes sharp',
+S.append(statement('Final quiz\nOpens at 10:30\n30-minute timer\nHard stop at 11:05',
     eyebrow_text='CANVAS / TU103',
     notes='Keep the quiz pointer visible while students work. Follow the actual '
-    'Canvas timer and announced class stop. Advance to the subject AMA after '
-    'the quiz closes.'))
-page('SUBJECT AMA / AFTER THE QUIZ', 'Ask me anything', [
+    'Canvas attempt timer: 30 minutes sharp. Submit before the timer expires '
+    'or the 11:05 hard stop, whichever comes first. Availability opens at '
+    '10:30; that does not make the 35-minute availability window a 35-minute '
+    'attempt. Advance to the subject AMA at 11:05.'))
+page('SUBJECT AMA / 11:05', 'Ask me anything', [
     'Questions about any of the subject material.',
     'Bring an idea, an example or a result you want to understand.',
     f'[Return to the Week 12 recap]({RECAP})',
-], 'Take questions after the quiz has closed. Use the delivered Week 12 recap '
+], 'Take questions at 11:05 after the quiz has closed. Use the delivered Week 12 recap '
     'and original course examples as references, without repeating the entire '
     'course review. Students may ask aloud or show a small example. Keep private '
     'code, student data and quiz responses off the public screen. Leave time for '

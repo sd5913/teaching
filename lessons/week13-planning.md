@@ -5,15 +5,16 @@ Updated 2 December 2026 under the instructor's final-class direction.
 ## User outcome
 
 Thursday 3 December in TU103: point students to the Canvas final quiz opening
-at 10:30 with a 30-minute timer, continue to subject AMA, explain the project
+at 10:30 with a 30-minute attempt timer and an 11:05 hard stop, continue to
+subject AMA at 11:05, explain the project
 showcase contribution and reserve final remarks. Afternoon project support is
 in V1102 and V1121. The instructor's completion instruction is:
 
 > Your day is done when I merge your project's PR into the showcase-repo
 
-The latest message's 11:35 hard stop is being clarified against the opening
-and timer; the run sheet records the exact conflict. Do not publish a final
-clock interpretation before that answer.
+The instructor corrected the hard stop to 11:05. The 10:30 opening is quiz
+availability; each attempt lasts at most 30 minutes and must end by 11:05.
+The run sheet and student materials distinguish these settings.
 
 ## Reuse before replacement
 

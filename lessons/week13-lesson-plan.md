@@ -8,15 +8,14 @@ briefing and a section for the instructor's final remarks. The separate
 120-minute afternoon tutorial supports project fixes and the showcase PR.
 No new technical practical or compulsory project defence is assigned.
 
-## Quiz clock: clarification pending
+## Confirmed quiz clock
 
-The quiz opens at **10:30** and has a **30-minute timer**. The latest message
-also says **11:35 sharp** as the end, followed by AMA. If 10:30 is a common
-start, 30 minutes ends at 11:00. If it is the availability opening, a 30-minute
-attempt timer can coexist with an 11:35 hard close. The coordinator has asked
-which interpretation is intended. Confirm this point before the final export
-or classroom use; the current slide draft states the opening and timer only.
-Do not silently turn 11:35 into an 11:00 stop or invent an 11:05 common start.
+The instructor corrected the hard stop to **11:05**. Quiz availability opens
+at **10:30**, each attempt has a **30-minute timer**, and all attempts end by
+**11:05 sharp**. Subject AMA begins at **11:05**. Submit before the attempt
+timer expires or the hard stop, whichever comes first. The availability window
+is 35 minutes; the attempt timer remains 30 minutes. Check the effective Canvas
+settings against these confirmed times before class.
 
 The quiz format is 40 single-answer MCQs, one point each, 40 total, 30 minutes,
 open book. Follow the existing permitted-assistance instructions. The public
@@ -25,22 +24,22 @@ is the assessment platform; ClassPoint is not involved.
 
 ## Lecture route
 
-Keep the final class within its 120-minute allocation. Reconcile the exact
-clock around the confirmed quiz stop before teaching. The teaching actions
-are independent of the eventual clock interpretation:
+Keep the final class within its 120-minute allocation. The relative budgets
+include access and transitions around the 10:30 availability opening and the
+11:05 hard stop; the AMA follows at 11:05:
 
 | Part | Working budget | Slides and action |
 | --- | --- | --- |
 | Welcome and access | 5 minutes | 1-3: confirm Canvas access and explain the final-day sequence. |
-| Final quiz | 30 minutes per attempt | 4: keep the quiz pointer visible; observe the announced hard stop. |
-| Subject AMA | 35 minutes | 5: answer questions from taught material; use the Week 12 recap selectively. |
+| Final quiz | 30 minutes per attempt | 4: keep the quiz pointer visible; all attempts end by 11:05. |
+| Subject AMA | 35 minutes | 5: begin at 11:05; answer questions from taught material and use the Week 12 recap selectively. |
 | Showcase briefing | 25 minutes | 6-13: open the actual showcase and repository, show the existing card and explain the PR route. |
 | Pause and afternoon handoff | 10 minutes | 14-16: rooms, support queues and unchanged project deadline. |
 | Final remarks | 10 minutes | 17-18: protect space for the instructor's own closing remarks and exact completion instruction. |
 | Flexible access/transition | 5 minutes | Absorb setup and transitions without extending a quiz attempt or deleting the closing section. |
 
-The budgets total 120 minutes; they are not a replacement for the required
-clock clarification. Do not fill the session with the old diagnostic SQL,
+The budgets total 120 minutes; opening, individual attempt duration and hard
+close are separate constraints. Do not fill the session with the old diagnostic SQL,
 network retry or object-aliasing sequences. Week 12 already provided the full
 course recap; bring an example back only in response to a subject question.
 
