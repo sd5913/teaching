@@ -1,16 +1,27 @@
-"""Week 13: final quiz/revision and delivery support. Final class date TBC."""
-import sys
+"""Thursday 3 December 2026: final quiz, AMA, project showcase and final remarks."""
 from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import week13_figures as F
-from deckgen import Figure, Slide, T, INK, MUTED, WHITE, attach_reports
-from deckgen.layouts import agenda, code_panel, content, end, statement, title
+import sys
 
 HERE = Path(__file__).resolve().parent
-PRACTICAL = 'https://github.com/sd5913/pfad/blob/cf3c9a40a2645b7d087a289fe65e053e02b61e47/week13/README.md'
-EYE = 'SD5913 / WEEK 13 / FINAL CLASS DATE TBC'
+sys.path.insert(0, str(HERE))
+import week13_figures as F
+from deckgen import Figure, Slide, T, INK, MUTED, WHITE, attach_reports
+from deckgen.layouts import agenda, code_panel, content, statement, title
+
+EYE = 'SD5913 / THURSDAY 3 DECEMBER 2026'
+COMPANION_PIN = '684c0e80d05eef54fc566765fa2978beda93efdd'
+COURSE = f'https://github.com/sd5913/pfad/blob/{COMPANION_PIN}'
+PRACTICAL = f'{COURSE}/week13/README.md'
+GUIDE = f'{COURSE}/week13/SHOWCASE.md'
+SHOWCASE = 'https://github.com/sd5913/projects-2026'
+GALLERY = 'https://sd5913.github.io/projects-2026/'
+SHOWCASE_SOURCE = f'{SHOWCASE}/blob/9b8c1780630aea5dd8aef2c31fa8765db00e60dd/README.md'
+RECAP = 'https://sd5913.github.io/teaching/week12/'
 S = []
+
+
+def page(label, heading, lines, notes):
+    S.append(content(label, heading, lines, body_size=44, notes=notes))
 
 
 def diagram(heading, figure, notes):
@@ -23,207 +34,168 @@ def diagram(heading, figure, notes):
     return slide
 
 
-S.append(title(EYE, 'Explain it.\nMake it run.',
-    'Revision / Canvas final quiz / project support',
-    notes='120-minute final class, prepared 29 October 2026. Final class date and any '
-    'tutorial rescheduling remain TBC. Confirm arrangements before classroom use. '
-    'Instructor confirmed quiz 10:00-10:30 HKT, matching the midterm. Do not infer '
-    'format, question count, tool permissions or other policy. Weeks 9-12 are '
-    'approved production material, not yet delivered/readiness-proven; check the '
-    'scope ledger against actual delivery before using their revision prompts.'))
-S.append(agenda(EYE, ['Diagnose a trace, then ask anything',
-    'Canvas final quiz: 10:00-10:30 HKT', '10-minute break',
-    'Return to difficult concepts and project blockers',
-    'Check the delivery; choose final fixes'],
-    notes='Example assumes 09:30 start: 0-15 diagnostic revision; 15-30 AMA; '
-    '30-60 quiz; 60-70 break; 70-100 targeted revision/project blockers; '
-    '100-115 delivery; 115-120 owners/actions. Only quiz clock time/duration '
-    'is confirmed. Check actual date/start. No new practical or compulsory '
-    'showcase. Optional dated news is outside quiz scope; see '
-    'lessons/week13-news-20261029.md.'))
-S.append(code_panel('REVISION / STATE / 0-7 MIN', 'Two names. How many balls?', [
-    'red = Ball(16, 8, 14, -5)', 'selected = red',
-    'selected.update(0.1)', '', 'print(red.x, selected.x)',
-], caption='PFAD root: uv run week07/ball.py',
-    notes='Source: https://github.com/sd5913/pfad/blob/a4370bec4be29d5f4a37b1a8ecd477e25a73fc3d/week07/ball.py . '
-    'Public diagnostic practice, not a graded quiz question/key. Use actual '
-    'Week 7 Ball constructor and method in pfad/week07/ball.py. Did selected = red '
-    'call the constructor? Both names refer to the same object. Its x changes '
-    'from 16 to 17.4, observed through either name, subject to float display. '
-    'Methods remain program code; attributes are changing state. Optional '
-    'existing command from PFAD root: uv run week07/ball.py. Do not repeat the '
-    'whole two-object lesson. No new standalone code file is promised here.'))
-S.append(content('REVISION / MESSAGES / 7-11 MIN', 'The reply never arrives.', [
-    'Client sends: {"action": "move", "dx": 1}',
-    'The connection closes before an acknowledgement.',
-    'Did the server change the scene?', 'What evidence would make a retry safe?',
-], body_size=42, notes='Two possible timelines: action applied then reply lost; '
-    'action never applied. Missing reply alone cannot distinguish them. Inspect '
-    'server state or request ID/result if supported; repeating a relative move '
-    'may apply it twice. This does not claim Week 9 implements durable '
-    'deduplication. Trace client, validation, authoritative state and reply in '
-    'the delivered example. Rejected input differs from connection failure. '
-    'No port-number trivia or new networking setup.'))
-S.append(content('REVISION / GIT / 11-15 MIN', 'It is committed. Can the team run it?', [
-    'Alice commits a tested fix on her laptop.',
-    'Bob pulls main. The fix is missing.',
-    'Trace the missing steps from local change to shared main.',
-    'Which check needs Bob to run the interaction?',
-], body_size=42, notes='Use actual Week 8 workflow: push branch, open PR, teammate '
-    'reviews/tests, fix feedback, merge, teammates update main. Local commit is '
-    'not automatically shared; pulling main does not put an unmerged feature '
-    'into main. Review checks diff and behavior; green build alone does not '
-    'prove an interaction. Ask for one actual team blocker. Reference '
-    'pfad/week08/teamwork.md; do not test command memorization.'))
-S.append(statement('What can you name,\nbut cannot yet explain?',
-    eyebrow_text='AMA / 15-30 MIN', notes='Protect 15 minutes. Ask for a trace, '
-    'failed prediction or project blocker. Group related questions; use one '
-    'small example. Reserve longer traces for 70-100. Keep private code/data '
-    'off screen. Record unconfirmed assessment rules for the instructor.'))
-S.append(statement('Canvas final quiz\n10:00-10:30 HKT',
-    eyebrow_text='CONFIRMED / 30 MINUTES', notes='Existing final quiz. Follow '
-    'instructor and actual Canvas instructions. Scheduling reply confirms '
-    'time/duration only; no public graded questions/keys, permissions, count '
-    'or format here. Stop revision at 10:00; finish at 10:30. Confirm Canvas '
-    'access and final-class date before teaching. ClassPoint is not the quiz.'))
-S.append(statement('Break / 10 minutes', eyebrow_text='60-70 MIN',
-    notes='Example 09:30 start gives 10:30-10:40 HKT break. Keep the break. '
-    'Choose useful diagnostic routes from the following slides after it; '
-    'these are revision/support, not a new practical.'))
-S.append(code_panel('TARGETED REVISION / STORED STATE', 'Which messages come back?', [
-    'Message: id | conversation_id | text',
-    '         11 | 7               | hello',
-    '         12 | 8               | private draft',
-    '         13 | 7               | next step?', '',
-    'SELECT text FROM message', 'WHERE conversation_id = 7 ORDER BY id;',
-], lang=None, notes='70-100 is a choice of routes, not nine full mini-lectures. '
-    'Predict the two selected texts in order. Trace a model method creating '
-    'another Message: attributes -> INSERT/commit -> row -> SELECT -> new '
-    'instance after restart. Values/relationships survive; method bodies '
-    'remain source code. Use delivered Week 10 methods, not invented API '
-    'syntax. Check the selected user owns conversation 7; conversation '
-    'filter alone is not user authorization. These are invented diagnostic rows.'))
-S.append(diagram('Three jobs in the same database', F.record_keys(),
-    notes='Ask which mechanism is broken for duplicate identity, missing parent, '
-    'or correct but slow history lookup. Primary key identifies row; foreign '
-    'key references parent, with enforcement needed for integrity; ordinary '
-    'lookup index accelerates matching at storage/write cost. Removing that '
-    'index should not change correct selected rows. None is the handbook '
-    'vector index. Transfer: User -> SaveFile ownership; many-to-many team '
-    'membership uses a linking record.'))
-S.append(content('TARGETED REVISION / STORAGE CHOICE', 'What question must the data answer?', [
-    'All messages in this user-owned conversation?',
-    'The levels and settings inside one saved game?',
-    'Handbook passages relevant to a paraphrased question?',
-    'What would be hard to ask of each representation?',
-], body_size=42, notes='Compare related rows/exact filters, nested save/config '
-    'document, and real embeddings/source metadata ranked by similarity. '
-    'Retrieval needs, not rigid product categories: JSON can live in a file '
-    'or database; relational systems can store nested data. A vector is not '
-    'an identity, source document or truth score. No new database install.'))
-S.append(diagram('A close neighbour can still be wrong.', F.retrieval(),
-    notes='Trace delivered Week 10 handbook: versioned PDF -> page/source chunks '
-    '-> learned vectors in identified space. Query and stored vectors need '
-    'same compatible encoder/space, not merely same dimensions. After encoder '
-    'or PDF change, rebuild/revalidate affected index and provenance; do not '
-    'mix spaces. Inspect source/page/text before accepting answer. Similarity '
-    'ranks candidates; RAG adds context, does not train model or guarantee '
-    'correctness. Never invent a handbook page citation.'))
-S.append(diagram('Restart the bot. What should survive?', F.lifetimes(),
-    notes='Same handbook bot throughout. Source index persists independently of '
-    'history. Ordered user-owned history must be scoped, loaded and actually '
-    'passed to later model call; thread ID alone proves none of that. Prompt '
-    'is assembled for one call from instructions, question, selected history '
-    'and evidence. Speech outputs displayed answer; synthesis/playback can '
-    'fail separately. If follow-up forgets topic but retrieval works, inspect '
-    'history and assembled context; check restart/reload and isolation. '
-    'Hearing audio does not prove correct sources.'))
-S.append(code_panel('TARGETED REVISION / TOOLS', 'Did the scene actually change?', [
-    'request: set_speed(value=360)', 'result:  {"ok": true}', '',
-    'check: read saved speed', 'check: run game and observe movement',
-], lang=None, notes='Illustrative trace, not a transcript of live model run. '
-    'Separate request, validation/execution, result, saved scene and running '
-    'application. Successful transport cannot prove correct file changed or '
-    'running process reloaded it. What if wrong scene is open? Use delivered '
-    'Week 11/12 API/MCP example for actual request/result. No repeat permission '
-    'lecture or addition-tool exercise. Direct API and MCP expose different '
-    'boundaries; both need observable application evidence.'))
-S.append(diagram('What made the next action change?', F.feedback(),
-    notes='Fixed workflow follows programmed build/render steps; agent chooses '
-    'an action after observation. Diagram is conceptual, not live proof. '
-    'Use delivered Week 12 trace only after live gate passes: failed check, '
-    'model revises action, passing check, stop within bounds. A repeated '
-    'script or replay alone does not prove model choice. Stop for passing '
-    'requirements, failure limit or budget; limit reached can mean incomplete. '
-    'A clip is an artifact, not proof every behavior passed.'))
-S.append(content('TARGETED REVISION / AGILE & SCRUM', 'A board is full. What improved?', [
-    'Choose one usable change from the last iteration.',
-    'Which test or user feedback changed the next decision?',
-    'What belongs in the next small goal?',
-    'Connect the plan to the running result.',
-], body_size=42, notes='Week 8: product goal/backlog, sprint goal/selected work, '
-    'usable increment, review feedback, retrospective improvement. Sprint is '
-    'bounded, not guarantee all planned work finishes. Review concerns product; '
-    'retrospective concerns how team worked. Card/commit counts, attendance '
-    'and formal roles do not determine execution mark. Git, planning record, '
-    'tests and user feedback provide different evidence. Projects recommended; '
-    'equivalent accessible record valid.'))
-S.append(content('PROJECT SUPPORT / PICK A QUEUE', 'What blocks the next person?', [
-    'Cannot start: directory, dependency, input or access?',
-    'Starts, but core interaction fails: smallest failing case?',
-    'Working: fresh run, boundary case and README check.',
-    'One blocker, one owner and one check.',
-    f'[Complete Week 13 support guide]({PRACTICAL})',
-], body_size=42, notes='Use remainder of 70-100 for actual blockers after selected '
-    'revision. Prioritize teams without running core; working teams peer-test. '
-    'Reduce scope around useful interaction rather than add stack. No required '
-    'AI, camera, engine or account. PFAD Week 13 provides separate full '
-    '120-minute support route, earlier-week recovery and differentiated queues. '
-    f'Pinned complete student/TA route: {PRACTICAL}'))
-S.append(diagram('Let another person follow the README.', F.reproduction(),
-    notes='100-115: partner gets URL and documented starting point, no hidden '
-    'verbal setup. Separate fresh folder/other computer: identify revision, '
-    'follow setup/run, normal input, boundary/failure, expected visible result. '
-    'Protect existing work; no destructive reset. Record actual OS/runtime, '
-    'result and limits. Paper trace is useful diagnosis if machine unavailable '
-    'but does not prove a fresh run.'))
-S.append(content('FINAL DELIVERY / ACCESS', 'Can the marker reach the work?', [
+S.append(title(EYE, 'The final class',
+    'Canvas quiz / subject AMA / project showcase',
+    notes='Welcome the class in TU103. The final class is Thursday 3 December. '
+    'Use Canvas for the quiz, then take subject questions, explain the showcase '
+    'contribution and leave space for final remarks. Afternoon project support '
+    'takes place in V1102 and V1121. This is the final support day, not a new '
+    'technical practical.'))
+S.append(agenda(EYE, [
+    'Canvas quiz opens at 10:30 / 30 minutes',
+    'Subject AMA after the quiz',
+    'Your project in the class showcase',
+    'Final remarks',
+    'Afternoon project support / V1102 and V1121',
+], notes='Orient students to the final-day sequence. Protect the quiz timer and '
+    'the following subject AMA. The showcase briefing leads into the afternoon '
+    'support session. Keep final remarks separate from procedural instructions.'))
+page('FINAL QUIZ / CANVAS', 'Open the final quiz in Canvas', [
+    'Canvas > SD5913 > Quizzes > Final quiz',
+    '40 single-answer questions / 40 marks / 30 minutes',
+    'Open book. Follow the instructor\'s permitted-assistance rules.',
+    'Check your connection and submit before the timer ends.',
+], 'Use the actual published course quiz rather than a ClassPoint activity. '
+    'The final uses 40 single-answer MCQs worth one point each and a 30-minute '
+    'timer, with open-book instructions. No graded questions, answer keys or '
+    'new assistance policy belong in this public deck. Help with access before '
+    'students begin; Canvas supplies the effective attempt and availability settings.')
+S.append(statement('Final quiz\nOpens at 10:30\n30 minutes sharp',
+    eyebrow_text='CANVAS / TU103',
+    notes='Keep the quiz pointer visible while students work. Follow the actual '
+    'Canvas timer and announced class stop. Advance to the subject AMA after '
+    'the quiz closes.'))
+page('SUBJECT AMA / AFTER THE QUIZ', 'Ask me anything', [
+    'Questions about any of the subject material.',
+    'Bring an idea, an example or a result you want to understand.',
+    f'[Return to the Week 12 recap]({RECAP})',
+], 'Take questions after the quiz has closed. Use the delivered Week 12 recap '
+    'and original course examples as references, without repeating the entire '
+    'course review. Students may ask aloud or show a small example. Keep private '
+    'code, student data and quiz responses off the public screen. Leave time for '
+    'the showcase briefing and the instructor\'s final remarks.')
+page('PROJECT SHOWCASE / 2026', 'Give someone a way to try your work', [
+    f'[Browse the class showcase]({GALLERY})',
+    f'[Open sd5913/projects-2026]({SHOWCASE})',
+    'Each team already has a card. Update your existing one.',
+    'One pull request per team.',
+], 'Open the actual live gallery and repository. The showcase hosts project '
+    'cards, while each team hosts its own demo, recording or download. A source-only '
+    'card is supported when no public demo is available yet. Follow the repository\'s '
+    f'contribution contract: {SHOWCASE_SOURCE}. Each team contributes one PR, '
+    'not a separate new repository or a PR per student.')
+S.append(diagram('Your card, reviewed and published', F.showcase_flow(),
+    notes='Follow the arrows: edit the existing team YAML and optional thumbnail '
+    'on a branch; open a pull request to the class repository main; respond to '
+    'validation and review; the instructor merges. Pages publishes the merged '
+    'cards. A green check alone does not satisfy the instructor\'s stated '
+    f'completion checkpoint. Source: {SHOWCASE_SOURCE}.'))
+page('SHOWCASE / 1 / YOUR BRANCH', 'Find your team\'s existing card', [
+    f'[Open the projects folder]({SHOWCASE}/tree/main/projects)',
+    'Find the YAML file whose repo matches your project.',
+    'Keep repo unchanged. Edit only your team\'s card.',
+    'Branch from main; use a fork if you cannot create a branch here.',
+], 'The repository already contains the team cards. Find the project by its repo '
+    'field rather than creating a duplicate. Create a topic branch such as '
+    'your-project/showcase from main. Students with Write access can branch in '
+    'the repository; otherwise use Fork and work in a branch there. All steps '
+    f'can be completed in GitHub\'s browser UI. Source: {SHOWCASE_SOURCE}.')
+S.append(code_panel('SHOWCASE / 2 / TITLE, DESCRIPTION AND LINK',
+    'Tell a visitor what they can do', [
+    'repo: sd5913/No-Idea-project',
+    'title: Elemental Journey',
+    'description: Reshape a puzzle world using four elements.',
+    'action: play',
+    'link: https://sd5913.github.io/No-Idea-project/',
+], lang=None, caption='Example from the showcase README. Edit your own team\'s file.',
+    notes='This is the actual example in the showcase README, not a file every '
+    'team should copy unchanged. Keep the team repo field and write a concise '
+    'description of the interaction. action accepts play, watch or download '
+    'with a public HTTPS link. Test it while signed out, and mention required '
+    'accounts, devices, platforms or a second player in the description. '
+    f'Source and schema: {SHOWCASE_SOURCE}.'))
+S.append(code_panel('SHOWCASE / 3 / OPTIONAL THUMBNAIL',
+    'Use artwork you can share', [
+    'image: assets/elemental-journey.webp',
+    'image_alt: A tiny explorer on a jungle pathway.',
+], lang=None, caption='JPG, PNG, WebP or AVIF / under 2 MB / unique lowercase filename',
+    notes='Upload the optional image to assets on the same working branch, using '
+    'Add file > Upload files. Set the exact relative path and alt text. Use a '
+    'unique lowercase filename based on the project. The image must be under '
+    '2 MB and in an accepted format. Publish only artwork the team may share. '
+    'Optional credits are public: agree them with the team and exclude student '
+    f'IDs, private links and credentials. Source: {SHOWCASE_SOURCE}.'))
+page('SHOWCASE / OPTIONAL MEDIA', 'Keep the card honest', [
+    'No public demo yet? Omit both action and link.',
+    'No thumbnail? Omit both image and image_alt.',
+    'The card can link to your source with default artwork.',
+    'State what is available and what a visitor needs.',
+], 'The showcase supports source-only cards and default artwork. Do not invent '
+    'a playable link or turn a video into a claim that the visitor can interact '
+    'with the project. Missing optional media does not require another paid '
+    'service or an app-store release. Keep any prerequisites in the description. '
+    f'Source: {SHOWCASE_SOURCE}.')
+page('SHOWCASE / 4 / PULL REQUEST', 'Propose your team\'s update', [
+    'Base: sd5913/projects-2026 : main',
+    'Compare: your working branch, or your fork\'s branch.',
+    'Files changed: only your YAML and optional thumbnail.',
+    'Include the demo link and anything needed to try it.',
+], 'Use Pull requests > New pull request. If working in a fork, choose compare '
+    'across forks and select the correct head fork and branch. Check the base '
+    'repository and main branch. Use a title such as Update showcase card: '
+    'Elemental Journey. Review Files changed so no other team\'s card or shared '
+    'site file is included. One team, one PR. '
+    f'Full browser instructions: {SHOWCASE_SOURCE}.')
+page('SHOWCASE / 5 / CHECKS AND REVIEW', 'Keep working in the same PR', [
+    'Wait for Validate cards and build.',
+    'Fix failures or review feedback on the same branch.',
+    'Leave the merge to the instructor.',
+    'After merge and Pages deployment, check your live card.',
+    f'[Complete contribution guide]({GUIDE})',
+], 'A new commit on the same branch updates the existing PR. The workflow\'s '
+    'showcase-preview artifact is downloadable evidence, not a public deployment. '
+    'The instructor checks the card, permitted artwork, credits and visitor '
+    'link before merging. The live showcase updates after the Pages deployment. '
+    'The instructor\'s merge is today\'s completion checkpoint. '
+    f'Source: {SHOWCASE_SOURCE}.')
+S.append(statement('V1102 + V1121', eyebrow_text='AFTERNOON TUTORIALS / PROJECT SUPPORT',
+    notes='The instructor confirmed both afternoon tutorial rooms. Use V1102 '
+    'and V1121 for project support. Confirm the correct room with your tutorial '
+    'group or tutor; no new start time or tutor-to-room assignment is asserted here.'))
+page('AFTERNOON / PROJECT SUPPORT', 'Bring the version someone else can try', [
+    'Your project, current README and showcase PR.',
+    'If blocked: show the smallest failure and what you tried.',
+    'If it works: let a visitor try it without coaching.',
+    'Respond to review, fix the next issue and check again.',
+    f'[Final support guide]({PRACTICAL})',
+], 'Support includes teams that cannot start, teams with a broken core interaction '
+    'and working teams ready for a fresh visitor. Preserve existing work and use '
+    'the team\'s documented setup. No new technical practical, model download '
+    'or instructor login is needed. Prioritize a working interaction and an '
+    'honest showcase card, then address the next small improvement. The paired '
+    'Week 13 guide gives the full separate two-hour tutorial route.')
+page('FINAL PROJECT / EXISTING DEADLINE', 'Keep your final delivery accessible', [
     'Public team repository owned by sd5913.',
-    'Teammates: Write access; progress record: accessible.',
-    'README: setup, run, expected result and known limits.',
-    'Canvas: check the actual submitted repository URL.',
-], body_size=42, notes='Check signed-out public view; teammate Write is separate. '
-    'Project access is also separate from repo access. Projects recommended; '
-    'equivalent accessible record valid. Use actual Canvas assignment; no '
-    'invented URL/group settings, new upload or defence. Source: '
-    'https://github.com/sd5913/pfad/blob/2026/assignments/group-project.md.'))
-S.append(content('FINAL DELIVERY / CREDIT & EVIDENCE', 'Make the result repeatable.', [
-    'Run the documented build or launch from shared source.',
-    'Permitted sample inputs; no private paths or secrets.',
-    'Credit assets, code, libraries and AI assistance used.',
-    'Link tests, feedback and progress; name limitations.',
-], body_size=42, notes='Check asset source and license/permission; attribution '
-    'does not grant reuse rights. Distinguish original/reused work and meaningful '
-    'AI assistance without publishing private conversations. Never copy secrets '
-    'or student records to make setup work. State device/account prerequisites '
-    'and honest fallback. Recording illustrates result but cannot hide known '
-    'failure. Retest fixed blocker. PFAD checklist includes precise steps.'))
-S.append(content('FINAL FIVE MINUTES', 'Leave with a testable finish.', [
-    'One essential fix; one owner; one time to recheck.',
-    'Group project: 40% of the course.',
-    'Project rubric: 25% idea / 50% code / 25% execution.',
-    'Deadline: 6 December 2026, 23:59 HKT.',
-], body_size=42, notes='115-120: keep next actions in existing progress record, '
-    'not a new submission. Deadline unchanged despite class/tutorial date TBC. '
-    'Rubric shares divide project mark. Final tutorial supports unfinished and '
-    'working teams, scheduling to confirm. Actual brief and Canvas instructions '
-    'remain authoritative; no compulsory defence, new grade or deliverable.'))
-S.append(end('Build something\nworth trying.',
-    'Explain the behavior. Check the evidence. Credit the work.',
-    'SD5913 / FINAL CLASS DATE TBC', notes='Close 120-minute class. Refer to '
-    'PFAD Week 13 separate final support, subject to confirmed scheduling. '
-    'Only confirmed final-quiz timing is 10:00-10:30 HKT. Check remaining '
-    'classroom facts and delivered scope before using this draft.'))
+    'Check the repository URL submitted in Canvas.',
+    'Deadline: Sunday 6 December 2026, 23:59 HKT.',
+    'Project: 40% / rubric: 25% idea, 50% code, 25% execution.',
+], 'Today\'s showcase-card PR and merge checkpoint do not move the existing '
+    'group-project deadline or replace the Canvas project-repository submission. '
+    'Keep teammate Write access, a reproducible README, credits and known limits. '
+    'GitHub Projects remains recommended; an equivalent accessible progress '
+    'record is valid. No new course-grade weighting or compulsory defence is '
+    'introduced. Source: PFAD assignments/group-project.md.')
+S.append(statement('Final remarks', eyebrow_text='SD5913 / THE FINAL CLASS',
+    notes='Reserve this section for the instructor\'s own closing remarks. Pause '
+    'the procedural briefing and address the class before returning to the '
+    'afternoon project support and today\'s completion checkpoint.'))
+S.append(statement('Your day is done\nwhen I merge your project\'s PR\ninto the showcase-repo',
+    eyebrow_text='TODAY / THE INSTRUCTOR\'S MERGE', size=104,
+    notes='Instructor\'s exact closing instruction: Your day is done when I '
+    'merge your project\'s PR into the showcase-repo. Students should keep '
+    'working with their team and tutors until the instructor has reviewed '
+    'and merged their showcase contribution. This describes today\'s completion '
+    'checkpoint; retain the existing final-project deadline and Canvas route.'))
 attach_reports(S, HERE / 'week13-reports.json')
-DECK = dict(title='SD5913 / Week 13 / Explain it. Make it run.',
+DECK = dict(title='SD5913 / Week 13 / Final class and project showcase',
             pdf='SD5913-week13.pdf', slides=S)

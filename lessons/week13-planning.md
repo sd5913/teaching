@@ -1,112 +1,75 @@
-# Week 13 production plan and scope ledger
+# Week 13 final-day scope and reuse ledger
 
-Prepared 29 October 2026. The instructor has authorized this revision/support
-pair under the reviewed Weeks 9-13 design and production plan. This replaces
-the earlier provisional generic loop lecture. Current scheduling reply
-supersedes earlier fixed-date claims: **final class date and tutorial
-rescheduling TBC; final Canvas quiz 10:00-10:30 HKT, 30 minutes**. No additional
-assessment policy follows from that reply. The 120-minute example timetable
-assumes 09:30 opening; see the instructor run sheet.
+Updated 2 December 2026 under the instructor's final-class direction.
 
-## Outcomes, dependencies and material
+## User outcome
 
-1. Diagnose a small taught trace across state, process, stored-record,
-   retrieval/context or tool/result boundaries.
-2. Distinguish a claim from relevant evidence, including restart, isolation,
-   source relevance, application checks and bounded stopping.
-3. Help another person run an existing project and identify an owned final fix.
+Thursday 3 December in TU103: point students to the Canvas final quiz opening
+at 10:30 with a 30-minute timer, continue to subject AMA, explain the project
+showcase contribution and reserve final remarks. Afternoon project support is
+in V1102 and V1121. The instructor's completion instruction is:
 
-No new computing concept, practical stack or environment. Existing optional
-`pfad/week13/loop.py` remains familiar practice, not the lesson spine. New
-material is a support guide and selected public revision traces. No private
-graded questions/keys enter public source, notes or exports.
+> Your day is done when I merge your project's PR into the showcase-repo
 
-| Prior knowledge/status at preparation | Reused in Week 13 | New this week |
-| --- | --- | --- |
-| Delivered earlier Python, media, interfaces/API examples | State, prediction, normal/boundary case and visible output | None |
-| Week 7 classes/methods; reviewed merged Ball source | Alias and method trace, not repeated class definitions | None |
-| Week 8 Agile/Scrum, Git, environments/CI, vision; merged | Local/shared workflow, usable increment, feedback and verification | None |
-| Approved W9 messages/process/validation/failure, production draft | Missing acknowledgement diagnosis | None; gate on actual delivery |
-| Approved W10 persistent model/relationship/SQL/index/storage + handbook embeddings, retrieval tool/history/speech, production draft | Rows/reload, exact versus semantic retrieval, compatible space, four lifetimes | None; gate on actual delivery |
-| Approved W11 real creative API/MCP and W12 bounded tiny-world agent, production drafts | Request/result/application check; feedback versus fixed workflow | None; gate on actual live proof and delivery |
+The latest message's 11:35 hard stop is being clarified against the opening
+and timer; the run sheet records the exact conflict. Do not publish a final
+clock interpretation before that answer.
 
-**Before final class:** update this delivery ledger with the instructor's actual
-taught scope. Approval/authoring, live readiness and delivery are different
-states. Do not announce all production concepts as already taught or use a
-simulation/replay to close a live agent gate. Remove untaught prompts from
-quiz preparation. Final assessment questions remain private.
+## Reuse before replacement
 
-## Timetable contract
+- Existing Week 13 teaching PR #16: observed head `c190702`; local production
+  baseline `3882acf`. The only newer change was the optional 2 December news
+  file, retained by fast-forward. It remains instructor reference, not quiz scope.
+- Merge the delivered teaching main `b1b4784` into the isolated Week 13 branch,
+  preserving the union of all thirteen registrations, navigation and existing
+  material. The local merge is `bb31646`.
+- Pair with PFAD Week 13 PR #16, baseline `7d8bb41`; merge delivered PFAD 2026
+  `6f8b5f9`, preserving every companion and accepted runner fixes. The local
+  merge is `5b8b1de`.
+- Reuse the pinned `deckgen` v0.11.2 installation, existing title/agenda/content/
+  code/statement layouts and `week13_figures.py` Canvas helpers. No renderer,
+  presenter or dependency replacement is needed.
+- Reuse the showcase's actual README and example from main `9b8c178`.
+  Its supported source-only/default-art route, validation name and PR base are
+  preserved. The contribution handout is `pfad/week13/SHOWCASE.md`.
 
-Lecture: 0-15 diagnosis; 15-30 AMA; 30-60 Canvas quiz; 60-70 break; 70-100
-targeted revision/project blockers; 100-115 final delivery; 115-120 next owners.
-This totals 120 minutes with a **09:30 example start**, not a confirmed booking.
-Only the quiz window is confirmed. Choose up to three targeted routes, leaving
-project support time; the remaining slides are reference responses.
+## Content delta
 
-Separate tutorial: 0-15 triage;15-45 setup/run/core blockers;45-60 peer fresh-run;
-60-70 break;70-100 tutor review/fixes;100-115 README/build/access/credits;
-115-120 owners/actions. Total 120 minutes, no date invented. Support includes
-stragglers, not only finished teams. No new technical practical or defence.
+The October draft's 22-slide diagnosis/revision sequence is no longer the
+spine. Week 12 already supplied the delivered 53-slide course recap. Keep it
+as the AMA reference, with no repeated SQL trace, networking retry puzzle or
+aliasing exercise before the final assessment.
 
-## Source-to-lesson crosswalk
+The new 18-slide sequence contains:
 
-Historical references are **1-based PDF pages** in the supplied 2025
-`SD5913 - PFAD - Week 13.pdf` (28 pages), not assumed PPTX slide numbers.
-Read its actual extracted text and current 2026 Week 7/8 sources.
+1. Welcome and final-day agenda.
+2. Canvas access and the quiz pointer.
+3. Subject AMA with a link to Week 12.
+4. Live showcase/repository links and a readable three-step contribution diagram.
+5. Existing card, branch/fork, YAML example, optional image/demo, PR/check/review.
+6. Afternoon rooms and differentiated project support.
+7. Existing Canvas/deadline/project policy reminder.
+8. A final-remarks section and the instructor's exact closing line.
 
-| Source | Status | 2026 destination/decision |
-| --- | --- | --- |
-| W13 p2 recap/final, p27 AMA | Retained/updated | Protected diagnostic/AMA/Canvas blocks; timing from current instructor reply, not archive |
-| W13 pp3-8 values/control/loop/classes | Updated | Short state alias/method trace using actual W7 Ball; optional existing loop only |
-| W13 pp7,9-12 fractal/image/audio/async examples | Moved | Earlier taught media can answer student questions; no repeat survey or advanced asyncio requirement |
-| W13 p13 Scrum | Retained/updated | W8 goal/increment/review/retrospective diagnosis and project evidence |
-| W13 p14 Docker | Removed/replaced | Instructor's W8 environments/CI direction; no Docker quiz scope |
-| W13 pp15-17 networks/API | Retained/updated | W9 messages/failure/retry uncertainty; no port or install trivia |
-| W13 pp18-20 relationships/ORM | Retained/updated | Related model rows, scoped SQL, fresh-process reconstruction; primary/foreign keys versus lookup index |
-| W13 p21 password screenshot | Removed | Unsafe legacy example; no login/security implementation added |
-| W13 p22 embeddings; W10 pp44-54 retriever | Retained/updated | Same handbook corpus/space, source IDs and semantic retrieval; distinguish history/prompt/audio |
-| W13 p23 data mining; W11 pp18-30 Orange/t-SNE | Removed by instructor | No Orange, matrix/projection visualization or corresponding quiz scope; time allocated to creative apps |
-| W13 p24 scripting, pp25-26 MCP | Retained/updated | Real application check and bounded feedback, not repeated addition/permission definitions |
-| W13 p28 another-computer test | Retained | Full differentiated 120-minute final support route and honest fresh-run evidence |
-| W13 p28 Blackboard/team logistics | Replaced | Current Canvas/project brief; public sd5913 owner, Write access, current deadline; no new upload |
-| 2026 W7 Ball | Reused | State/method alias excerpt; actual constructor and source inspected |
-| 2026 W8 Agile/Git/CI and PFAD teamwork | Reused | Review/test/merge/update, progress evidence and README/access checks |
+Showcase contribution is one PR per team. It is an explicitly requested
+final-day checkpoint, not a new project weighting, technology requirement or
+compulsory defence. The 6 December 2026, 23:59 HKT deadline and existing
+Canvas repository submission remain in place.
 
-## Revision scope and exclusions
+## Owned files
 
-Trace state/methods; client/server/messages/failure; persistent model methods,
-relationships/keys and exact scoped queries; ordinary lookup index costs;
-related rows versus nested documents versus source-backed vectors; real learned
-embeddings/compatible space; source retrieval; knowledge/history/prompt/audio
-lifetimes; actual tool request/result/application outcome; agent observation,
-adaptation, bounds and stop versus fixed workflow; Agile/Scrum and Git.
-These are candidate revision concepts **conditioned on actual delivery**.
-No installation commands, release/port trivia, dated news, Orange/projections,
-Docker or unrun optional integrations as quiz scope. Public diagnostic
-resolutions are learning explanations, not a graded question bank.
+Teaching: `deck/week13.py`, the showcase-flow addition in
+`deck/week13_figures.py`, the Week 13 run sheet and this ledger, and the Week 13
+registration/navigation/site card. Preserve all other accepted course material.
+PFAD: `week13/README.md`, `week13/SHOWCASE.md` and the Week 13 index label.
+Existing optional loop code and its two subprocess tests are retained.
 
-## Project and privacy contract
+## Verification
 
-40% project; 25/50/25 idea/code/execution; 6 December 2026 23:59 HKT. Public
-sd5913-owned group repository; teammate Write; Projects recommended or
-equivalent accessible record. Actual Canvas route. No attendance/role/count
-mark, compulsory defence, extra upload, new technology or changed deadline.
-Credits include code/assets/licenses and AI assistance where used. No secrets,
-student records, private response data, private media or graded keys.
-
-## Sources and verification boundaries
-
-Current anchor identities at preparation: teaching main
-`2d57def692d97f686850f6ffab3d144036e162f4`; PFAD 2026
-`a4370bec4be29d5f4a37b1a8ecd477e25a73fc3d`. These contain W8 reviewed work;
-W7 source is in merged PFAD. Both authoring contract drafts and reviewed
-production design/Astra closure were read. Coordinator pins unmerged
-companions after independent review and reconciles shared navigation/CI.
-
-Optional existing loop and two tests run locally; this is not a fresh peer
-project run, classroom test or proof of later-week live integrations. Build
-native HTML/PNG/plain and ClassPoint PPTX with overflow checking via root
-Deckgen. Chromium PDF/browser launch is sandbox-blocked (EPERM); record missing
-PDF inspection honestly and leave final browser/PDF/classroom check open.
-No presenter, remote class, course release or external message is authorized.
+Before content edits, the integrated teaching baseline passed all 134 tests;
+all thirteen registrations were present. The paired optional-loop checks passed
+both tests. After authoring, run the existing Week 13 contract, full teaching
+suite and exercise checks, paired tests, build all Week 13 exports, inspect
+all eighteen slides and check the real contribution links. Keep privacy and
+assessment boundaries intact. No live class, Canvas publication or student
+showcase contribution is performed by this authoring task.

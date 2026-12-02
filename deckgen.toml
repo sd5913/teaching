@@ -38,10 +38,6 @@ label = "Week 6 · Sound (date to be confirmed)"
 href  = "week06/"
 
 [[nav]]
-label = "Week 13 · Final quiz and project support (class date TBC)"
-href  = "week13/"
-
-[[nav]]
 label = "22 October 2026 · Midterm + teams (week07)"
 href  = "week07/"
 
@@ -64,6 +60,10 @@ href  = "week11/"
 [[nav]]
 label = "26 November 2026 · Course review and subject AMA (week12)"
 href  = "week12/"
+
+[[nav]]
+label = "3 December 2026 · Final quiz, AMA and project showcase (week13)"
+href  = "week13/"
 
 [[nav]]
 label = "Words"

@@ -1,145 +1,127 @@
-# Week 13: revision, final quiz and delivery support
+# Week 13: final quiz, subject AMA and project showcase
 
-Prepared 29 October 2026 under the approved remaining-course production plan.
-**Final class date and tutorial arrangements TBC.** Instructor confirms the
-final Canvas quiz **10:00-10:30 HKT, 30 minutes**, matching the midterm. This
-confirmation establishes neither question count/format nor tool permissions.
-The class is 120 minutes; the separate PFAD final-support tutorial is also
-120 minutes. No new technical practical or compulsory project defence.
+**Thursday 3 December 2026. Lecture: TU103. Afternoon tutorials: V1102 and V1121.**
 
-## Outcomes and boundaries
+The instructor's final-day direction supersedes the 29 October revision-heavy
+plan. Use the Canvas quiz, then a subject AMA, the showcase contribution
+briefing and a section for the instructor's final remarks. The separate
+120-minute afternoon tutorial supports project fixes and the showcase PR.
+No new technical practical or compulsory project defence is assigned.
 
-Students diagnose state, messages, persistence, source/context and tool/check
-boundaries using taught examples; explain why evidence supports a result; and
-identify a small, reproducible project fix. Public traces are ungraded revision
-examples, not copied/private quiz questions or keys. News is outside quiz scope.
+## Quiz clock: clarification pending
 
-**Delivery gate:** Week 7 classes and Week 8 teamwork/vision are merged. Weeks
-9-12 are approved production drafts at preparation, not yet delivered or fully
-readiness-proven. Before class, reconcile the scope in `week13-planning.md`
-with actual delivered lessons and evidence. Do not treat a future draft as
-proof of teaching, or use a replay to claim a live agent was verified.
+The quiz opens at **10:30** and has a **30-minute timer**. The latest message
+also says **11:35 sharp** as the end, followed by AMA. If 10:30 is a common
+start, 30 minutes ends at 11:00. If it is the availability opening, a 30-minute
+attempt timer can coexist with an 11:35 hard close. The coordinator has asked
+which interpretation is intended. Confirm this point before the final export
+or classroom use; the current slide draft states the opening and timer only.
+Do not silently turn 11:35 into an 11:00 stop or invent an 11:05 common start.
 
-## Full 120-minute class
+The quiz format is 40 single-answer MCQs, one point each, 40 total, 30 minutes,
+open book. Follow the existing permitted-assistance instructions. The public
+deck contains no graded questions, answer key or private package link. Canvas
+is the assessment platform; ClassPoint is not involved.
 
-This **example assumes a 09:30 start** so the confirmed quiz falls at minutes
-30-60. Final date/start and any changed tutorial arrangement must be confirmed.
-Only 10:00-10:30 HKT is a confirmed clock-time instruction.
+## Lecture route
 
-| Minutes | Example clock | Material and teaching action |
+Keep the final class within its 120-minute allocation. Reconcile the exact
+clock around the confirmed quiz stop before teaching. The teaching actions
+are independent of the eventual clock interpretation:
+
+| Part | Working budget | Slides and action |
 | --- | --- | --- |
-| 0-15 | 09:30-09:45 | Slides 1-5: orient; state alias prediction (7 min including opening), uncertain message (4), Git handoff (4). Optional sourced news, if refreshed, takes at most 90 seconds from opening, never quiz time. |
-| 15-30 | 09:45-10:00 | Slide 6: protected AMA. Sort questions into trace/setup/project issues; park longer paths for after break. |
-| 30-60 | **10:00-10:30** | Slide 7: existing Canvas final quiz, following actual instructor/Canvas instructions. |
-| 60-70 | 10:30-10:40 | Slide 8: ten-minute break. |
-| 70-100 | 10:40-11:10 | Slides 9-17: choose up to three useful diagnostic routes (about 6 min each), then remaining 12 min on concrete project blockers; adapt question/support balance to need. |
-| 100-115 | 11:10-11:25 | Slides 18-20: fresh-run evidence (5), access/README (5), build/credits/limits (5). |
-| 115-120 | 11:25-11:30 | Slides 21-22: owners, next recheck and unchanged deadline; close. |
+| Welcome and access | 5 minutes | 1-3: confirm Canvas access and explain the final-day sequence. |
+| Final quiz | 30 minutes per attempt | 4: keep the quiz pointer visible; observe the announced hard stop. |
+| Subject AMA | 35 minutes | 5: answer questions from taught material; use the Week 12 recap selectively. |
+| Showcase briefing | 25 minutes | 6-13: open the actual showcase and repository, show the existing card and explain the PR route. |
+| Pause and afternoon handoff | 10 minutes | 14-16: rooms, support queues and unchanged project deadline. |
+| Final remarks | 10 minutes | 17-18: protect space for the instructor's own closing remarks and exact completion instruction. |
+| Flexible access/transition | 5 minutes | Absorb setup and transitions without extending a quiz attempt or deleting the closing section. |
 
-Do not march through all diagnostic routes after the break. Keep unused slides
-as reference answers to questions. This is lean revision with real AMA/support
-time, not another survey of definitions. If start differs from 09:30, reconcile
-the 120-minute allocation around the fixed quiz before teaching, rather than
-silently shifting the quiz window.
+The budgets total 120 minutes; they are not a replacement for the required
+clock clarification. Do not fill the session with the old diagnostic SQL,
+network retry or object-aliasing sequences. Week 12 already provided the full
+course recap; bring an example back only in response to a subject question.
 
-## Diagnostic routes and evidence
+## Showcase: authoritative source and class instruction
 
-- **State:** slide 3 uses actual Week 7 `Ball(x,y,vx,vy)`. Predict whether
-  assignment constructs another ball. Trace shared object state through
-  `selected.update(0.1)`, then inspect `red.x`. This is aliasing, not another
-  introduction to classes. The excerpt is illustrative; use the existing
-  source rather than promise a new Week 13 script.
-- **Messages:** slide 4 asks what a missing acknowledgement establishes.
-  Draw both timelines (applied/reply lost, never applied); distinguish retry
-  safety from mere reconnect. No claim that the demo implements durable
-  deduplication. Invalid payload and unavailable server are different failures.
-- **Rows and storage:** slides 9-11 trace a scoped SQL result, then model
-  method -> committed row -> new instance after restart. Compare row identity,
-  parent reference and lookup acceleration, plus storage/write cost. Transfer
-  to SaveFile ownership or membership without implementing another app.
-  Related rows, nested documents and source-backed vectors answer different
-  retrieval questions, not rigid database product categories.
-- **Retrieval/context/audio:** slides 12-13 trace compatible encoder/space,
-  source IDs/text, relevance and four lifetimes. Ask why forgetting a follow-up
-  differs from wrong handbook retrieval or failed audio playback. History
-  must reach the subsequent model call, survive restart and remain isolated;
-  a thread ID alone is insufficient. Never invent a handbook page citation.
-- **Tools/agents:** slides 14-15 distinguish request, validated action, result,
-  saved state, observed running app and feedback. Use the actual delivered
-  tiny-world trace only after its live check/adapt/stop gate passes. Diagram
-  and illustrative trace are not themselves a live model run. Compare a fixed
-  workflow to model choice driven by observations and a stated stop/budget.
-- **Agile/Scrum/Git:** slides 5/16 connect local/shared code, review/test,
-  sprint goal, increment, review and retrospective. Ask what feedback changed
-  the next decision. Progress records and commit counts are different evidence.
+- Repository: https://github.com/sd5913/projects-2026
+- Live gallery: https://sd5913.github.io/projects-2026/
+- Reviewed contribution contract:
+  https://github.com/sd5913/projects-2026/blob/9b8c1780630aea5dd8aef2c31fa8765db00e60dd/README.md
+- Student steps: the paired `week13/SHOWCASE.md`, linked from its README.
 
-Each route: quiet prediction, one student's reasoning, inspect code/data,
-resolve disagreement using evidence, then one transfer question. If the topic
-was not delivered, omit that route from revision/quiz preparation; do not teach
-it for the first time on final day.
+Each team already has a card. The instructor's instruction is:
 
-## Existing commands and fallbacks
+> Your day is done when I merge your project's PR into the showcase-repo
 
-From the **PFAD root** (merged course checkout):
+This is today's completion checkpoint. It does not replace the existing
+Canvas repository submission, move the 6 December deadline or change the
+40% project weighting and 25/50/25 idea/code/execution rubric.
 
-```bash
-uv run week07/ball.py
-```
+### Demonstrate the actual contribution route
 
-Expect the explicit red-only update followed by blue's update. Inspect
-`week07/ball.py`, `Ball.update()` and the constructor. Running the alias excerpt
-with that class prints matching x values. No GUI, accounts or model download.
-From PFAD `week08`, the already taught no-camera route is:
+1. Find the existing `projects/*.yml` whose `repo` matches the team; keep `repo`
+   unchanged. Start a branch from `main`; fork if repository Write is unavailable.
+2. Edit title and a concise description of what a visitor can do. Add a public
+   HTTPS `play`, `watch` or `download` link if available. Test it signed out and
+   state any account, platform, camera or second-player requirement.
+3. Optionally add a uniquely named lowercase JPG/PNG/WebP/AVIF under 2 MB to
+   `assets/` on the same branch; set `image` and `image_alt`. Use permitted art.
+4. Open one PR per team to `sd5913/projects-2026:main`. Check Files changed:
+   only the team's YAML and optional thumbnail. Include the visitor link and
+   anything needed to try it. Fork users select compare across forks.
+5. Wait for **Validate cards and build**, fix feedback on the same branch and
+   leave the merge to the instructor. A downloadable preview artifact is not
+   the public showcase. After merge and Pages deployment, check the live card.
 
-```bash
-uv run python hand_tiles.py
-```
+The README example uses Elemental Journey / `sd5913/No-Idea-project`; clearly
+label it as an example. Other teams edit their own existing file. No public
+demo yet: omit both `action` and `link` for a source-only card. No image: omit
+both `image` and `image_alt` for default artwork. Do not require paid services,
+a new engine or a particular app-store release. Credits are public; agree them
+with the team and keep student IDs, credentials and private links out.
 
-Use its README to inspect sample coordinate mapping, including no-hand input.
-Stop before adding a camera requirement. For later-week recovery use the
-**delivered** Week 9/10/11/12 README, not guessed filenames/version commands.
-Do not add engine/model downloads to final support.
+Do not change the showcase repository's permissions, protection rules, site
+code or students' cards while explaining this route. The existing repository
+contract and instructor review govern actual merges.
 
-The existing optional Week 13 loop remains in PFAD, outside the core class:
+## Afternoon tutorials
 
-```bash
-cd week13
-uv run loop.py
-uv run loop.py 0
-python3 -m unittest discover -s . -p test_loop.py
-```
+The confirmed rooms are **V1102 and V1121**. Retain each group's existing
+arrangements; no start time or tutor-to-room mapping has been supplied here.
+The complete separate 120-minute route is in the paired PFAD README:
 
-Normal output is `0`, `1`, `2`, `done`, each on its own line; zero prints
-`done`. The two existing tests run real subprocesses. Removing the increment
-is a paper-only nontermination prediction. The support route does not require
-this exercise. If any run is unavailable, trace source and instructions and
-record the limitation; that does not count as a verified fresh/live run.
+| Minutes | Activity |
+| --- | --- |
+| 0-15 | Triage and locate the existing showcase card. |
+| 15-45 | Resolve startup/core blockers and prepare an honest visitor link. |
+| 45-60 | Let a peer try the delivered version and check the card description. |
+| 60-70 | Break; save work and release temporary resources. |
+| 70-100 | Tutor support, targeted fixes and PR review responses. |
+| 100-115 | README/build/access/credits and the final showcase contribution. |
+| 115-120 | Check the PR status and respond to the precise remaining request. |
 
-## Separate 120-minute final support tutorial
+Help unfinished teams as well as working teams. Use their existing project and
+smallest failing case; do not introduce a new installation exercise. The
+instructor's merge is the stated completion checkpoint. Record subsequent
+project fixes in the team's existing progress record and keep the Canvas
+repository URL current.
 
-The [pinned complete PFAD Week 13 support guide](https://github.com/sd5913/pfad/blob/cf3c9a40a2645b7d087a289fe65e053e02b61e47/week13/README.md)
-is the complete student/TA route: 0-15 triage; 15-45
-setup/run/core blockers; 45-60 peer fresh-run; 60-70 break; 70-100 final tutor
-review/fixes; 100-115 README/build/access/credits; 115-120 owners/actions.
-Scheduling remains TBC, including possible tutorial moves. Tutors prioritize
-startup/core blockers, while working teams test and improve instructions.
-No instructor login/ClassPoint session, new upload or defence is required.
+## Final remarks
 
-## Assessment and delivery
+Slide 17 is a dedicated, uncluttered section for the instructor's own closing
+remarks. Slide 18 carries the exact quoted completion instruction. Do not
+invent a personal anecdote or a new assessment rule to fill that space.
 
-Group project 40%; project rubric 25% idea / 50% code / 25% execution; deadline
-**6 December 2026, 23:59 HKT**. Shared public `sd5913`-owned repository,
-teammate Write access. GitHub Projects is recommended; equivalent accessible
-progress record valid. Project permissions are separate from repo permissions.
-Canvas remains the submission system; open the actual assignment and check
-submitted URL, without inventing a link or settings. No new grade, mandated
-technology, video, app-store release or compulsory defence.
+## Verification and publication boundaries
 
-## Before classroom use
-
-Confirm final class date/start and tutorial arrangements; verify Canvas quiz
-availability and instructor instructions; reconcile delivered scope; refresh
-optional dated news or omit it; verify pinned companion/source links; rehearse
-selected existing command and actual display/audio if used; inspect final
-HTML/PDF and both PowerPoints. Native previews are not browser/PDF proof.
-No remote class or student project was run during this authoring task.
+Reuse the existing pinned Deckgen toolchain and course design. Build HTML,
+PDF, plain and ClassPoint PowerPoint, preserve notes and inspect all slides
+with overflow warnings enabled. Verify all existing week registrations and
+navigation after merging the delivered course into this isolated draft.
+The official presenter remains on the merged official checkout until the
+instructor authorizes the Week 13 merge and update. Starting a local preview
+must not start a remote class. No quiz import or student PR merge is performed
+as part of authoring this lesson.

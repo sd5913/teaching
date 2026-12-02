@@ -85,3 +85,15 @@ def reproduction():
     c.text(800, 100, 'Give the next person the URL and starting point.', 48, INK, anchor='middle')
     c.text(800, 620, 'Record the actual result and the next fix.', 48, TEAL, anchor='middle')
     return c.finish('week13-reproduction')
+
+
+def showcase_flow():
+    c = Canvas(1600, 720, bg=PAPER)
+    node(c, 0, 180, 460, '1 / Your card', ['YAML + image', 'topic branch'])
+    node(c, 570, 180, 460, '2 / PR', ['target: main', 'checks + review'])
+    node(c, 1140, 180, 460, '3 / Merge', ['review + merge', 'Pages publishes'])
+    arrow(c, 480, 550, 340)
+    arrow(c, 1050, 1120, 340)
+    c.text(800, 100, 'One pull request per team', 50, INK, anchor='middle')
+    c.text(800, 620, 'Respond to changes on the same branch.', 46, TEAL, anchor='middle')
+    return c.finish('week13-showcase-flow')
