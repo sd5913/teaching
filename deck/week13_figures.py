@@ -89,7 +89,7 @@ def reproduction():
 
 def showcase_flow():
     c = Canvas(1600, 720, bg=PAPER)
-    node(c, 0, 180, 460, '1 / Your card', ['YAML + image', 'topic branch'])
+    node(c, 0, 180, 460, '1 / Your card', ['Team YAML', 'topic branch'])
     node(c, 570, 180, 460, '2 / PR', ['target: main', 'checks + review'])
     node(c, 1140, 180, 460, '3 / Merge', ['review + merge', 'Pages publishes'])
     arrow(c, 480, 550, 340)

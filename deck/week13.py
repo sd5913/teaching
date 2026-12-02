@@ -9,7 +9,7 @@ from deckgen import Figure, Slide, T, INK, MUTED, WHITE, attach_reports
 from deckgen.layouts import agenda, code_panel, content, statement, title
 
 EYE = 'SD5913 / THURSDAY 3 DECEMBER 2026'
-COMPANION_PIN = '684c0e80d05eef54fc566765fa2978beda93efdd'
+COMPANION_PIN = '69bea87dda3c23d711c3242b6e2d5023d86c0376'
 COURSE = f'https://github.com/sd5913/pfad/blob/{COMPANION_PIN}'
 PRACTICAL = f'{COURSE}/week13/README.md'
 GUIDE = f'{COURSE}/week13/SHOWCASE.md'
@@ -139,7 +139,7 @@ page('SHOWCASE / 4 / PULL REQUEST', 'Propose your team\'s update', [
     'Base: sd5913/projects-2026 : main',
     'Compare: your working branch, or your fork\'s branch.',
     'Files changed: only your YAML and optional thumbnail.',
-    'Include the demo link and anything needed to try it.',
+    'Include a demo link if available, plus any requirements.',
 ], 'Use Pull requests > New pull request. If working in a fork, choose compare '
     'across forks and select the correct head fork and branch. Check the base '
     'repository and main branch. Use a title such as Update showcase card: '
@@ -163,7 +163,7 @@ S.append(statement('V1102 + V1121', eyebrow_text='AFTERNOON TUTORIALS / PROJECT 
     'and V1121 for project support. Confirm the correct room with your tutorial '
     'group or tutor; no new start time or tutor-to-room assignment is asserted here.'))
 page('AFTERNOON / PROJECT SUPPORT', 'Bring the version someone else can try', [
-    'Your project, current README and showcase PR.',
+    'Your project, current README and showcase card or open PR.',
     'If blocked: show the smallest failure and what you tried.',
     'If it works: let a visitor try it without coaching.',
     'Respond to review, fix the next issue and check again.',
