@@ -20,7 +20,9 @@ settings against these confirmed times before class.
 The quiz format is 40 single-answer MCQs, one point each, 40 total, 30 minutes,
 open book. Follow the existing permitted-assistance instructions. The public
 deck contains no graded questions, answer key or private package link. Canvas
-is the assessment platform; ClassPoint is not involved.
+is the assessment platform. The separate, ungraded subject AMA uses a
+ClassPoint short-answer question with multiple submissions enabled, following
+the Week 12 setup. Students may also ask aloud.
 
 ## Lecture route
 
@@ -32,7 +34,7 @@ include access and transitions around the 10:30 availability opening and the
 | --- | --- | --- |
 | Welcome and access | 5 minutes | 1-3: confirm Canvas access and explain the final-day sequence. |
 | Final quiz | 30 minutes per attempt | 4: keep the quiz pointer visible; all attempts end by 11:05. |
-| Subject AMA | 35 minutes | 5: begin at 11:05; answer questions from taught material and use the Week 12 recap selectively. |
+| Subject AMA | 35 minutes | 5: begin at 11:05; open the ClassPoint short-answer question, answer questions from taught material and use the Week 12 recap selectively. |
 | Showcase briefing | 25 minutes | 6-13: open the actual showcase and repository, show the existing card and explain the PR route. |
 | Pause and afternoon handoff | 10 minutes | 14-16: rooms, support queues and unchanged project deadline. |
 | Final remarks | 10 minutes | 17-18: protect space for the instructor's own closing remarks and exact completion instruction. |

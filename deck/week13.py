@@ -6,7 +6,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import week13_figures as F
 from deckgen import Figure, Slide, T, INK, MUTED, WHITE, attach_reports
-from deckgen.layouts import agenda, code_panel, content, statement, title
+from deckgen.layouts import agenda, code_panel, content, question, statement, title
 
 EYE = 'SD5913 / THURSDAY 3 DECEMBER 2026'
 COMPANION_PIN = 'a8a32111d08bcc934d5ce2d95f8a985894f4a277'
@@ -70,15 +70,18 @@ S.append(statement('Final quiz\nOpens at 10:30\n30-minute timer\nHard stop at 11
     'or the 11:05 hard stop, whichever comes first. Availability opens at '
     '10:30; that does not make the 35-minute availability window a 35-minute '
     'attempt. Advance to the subject AMA at 11:05.'))
-page('SUBJECT AMA / 11:05', 'Ask me anything', [
-    'Questions about any of the subject material.',
-    'Bring an idea, an example or a result you want to understand.',
+S.append(question('short_answer', 'Ask me anything.',
+    eyebrow_text='SUBJECT AMA / 11:05', size=112,
+    hint='Questions about the subject material. Ask aloud or send a question.\n'
     f'[Return to the Week 12 recap]({RECAP})',
-], 'Take questions at 11:05 after the quiz has closed. Use the delivered Week 12 recap '
+    cp={'type': 'short_answer', 'hide_names': False, 'multiple': True},
+    notes='Take questions at 11:05 after the quiz has closed. Use the delivered Week 12 recap '
     'and original course examples as references, without repeating the entire '
-    'course review. Students may ask aloud or show a small example. Keep private '
+    'course review. Open the ClassPoint short-answer activity for students to '
+    'send subject questions; multiple submissions are enabled. Spoken questions '
+    'and small examples are welcome too. This is an ungraded lecture activity. Keep private '
     'code, student data and quiz responses off the public screen. Leave time for '
-    'the showcase briefing and the instructor\'s final remarks.')
+    'the showcase briefing and the instructor\'s final remarks.'))
 page('PROJECT SHOWCASE / 2026', 'Give someone a way to try your work', [
     f'[Browse the class showcase]({GALLERY})',
     f'[Open sd5913/projects-2026]({SHOWCASE})',

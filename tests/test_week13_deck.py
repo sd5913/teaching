@@ -27,7 +27,8 @@ class Week13Deck(unittest.TestCase):
     def test_public_deck_has_notes_without_graded_activity_payloads(self):
         slides = self.module.DECK['slides']
         self.assertTrue(all(slide.notes for slide in slides))
-        self.assertFalse(any(slide.cp for slide in slides))
+        self.assertFalse(any(slide.cp and slide.cp.get('type') != 'short_answer'
+                             for slide in slides))
 
     def test_diagrams_fill_export_body(self):
         for slide in self.module.DECK['slides']:
